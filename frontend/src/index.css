@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --color-casino-gold: #FFD700;
+  --color-casino-red: #E63946;
+  --color-casino-dark: #1A1A1D;
+  --color-casino-neon: #00F0FF;
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/10 backdrop-blur-md border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)];
+  }
+}
+
+body {
+  background-color: var(--color-casino-dark);
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(230, 57, 70, 0.15), transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(0, 240, 255, 0.15), transparent 25%);
+  color: white;
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom animations for reels */
+@keyframes spin-blur {
+  0% { transform: translateY(0); filter: blur(0); }
+  10% { filter: blur(2px); }
+  50% { filter: blur(4px); }
+  90% { filter: blur(2px); }
+  100% { transform: translateY(100%); filter: blur(0); }
+}
+
+.spinning-reel {
+  animation: spin-blur 0.2s linear infinite;
+}
